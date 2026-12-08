@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CÂNDIDO ANALYTICS</title>
+<style>
+:root{--bg:#090a0c;--panel:#121417;--line:#27292c;--gold:#d4ad62;--muted:#92949a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f2f0eb;font:15px Arial,sans-serif}
+header{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;background:#090a0cee;z-index:2}
+.brand{display:flex;align-items:center;gap:12px;font-weight:bold;letter-spacing:2px}.logo{border:1px solid var(--gold);color:var(--gold);padding:10px;border-radius:10px;font-family:Georgia}
+nav{display:flex;gap:8px;overflow:auto}button{background:none;color:#c8c8c8;border:0;padding:10px;cursor:pointer;white-space:nowrap}button:hover,.active{color:var(--gold)}
+main{max-width:1200px;margin:auto;padding:36px 5%}.eyebrow{color:var(--gold);letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(30px,5vw,52px);margin:12px 0}h2{font-size:21px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}
+.card{background:linear-gradient(145deg,#17191c,#101113);border:1px solid var(--line);border-radius:14px;padding:20px}
+.score{font-size:24px;color:var(--gold);margin:12px 0}.tag{font-size:11px;color:var(--gold);border:1px solid #6f5b35;border-radius:20px;padding:5px 9px}
+.bar{height:7px;background:#292a2c;border-radius:9px;margin:14px 0}.bar i{display:block;height:100%;background:var(--gold);border-radius:9px}
+table{width:100%;border-collapse:collapse}td{padding:13px;border-bottom:1px solid var(--line)}.btn{background:var(--gold);color:#111;border-radius:7px;font-weight:bold;padding:12px 16px}
+footer{border-top:1px solid var(--line);padding:20px 5%;color:var(--muted);font-size:12px}
+@media(max-width:700px){header{height:auto;align-items:flex-start;flex-direction:column;padding:14px 5%;gap:10px}nav{width:100%}.grid{grid-template-columns:1fr}main{padding-top:25px}}
+</style>
+<header><div class="brand"><span class="logo">CA</span><span>CÂNDIDO<br>ANALYTICS</span></div><nav id="nav"></nav></header>
+<main id="app"></main>
+<footer>Dados demonstrativos e fictícios — não representam partidas, estatísticas ou probabilidades reais. Plataforma informativa e educacional; não recebe apostas.</footer>
+<script>
+const pages=["Início","Partidas","Jogos ao vivo","Campeonatos","Estatísticas","Análises","Histórico","Favoritos","Área VIP","Login / cadastro","Administrador"];
+const nav=document.querySelector("#nav"),app=document.querySelector("#app");
+function show(page){
+nav.innerHTML=pages.map(p=>`<button class="${p===page?'active':''}" onclick="show('${p}')">${p}</button>`).join("");
+let data=page==="Início"||page==="Partidas"||page==="Jogos ao vivo";
+app.innerHTML=data?`
+<div class="eyebrow">CENTRAL DE INTELIGÊNCIA ESPORTIVA</div><h1>Dados para entender<br><span style="color:var(--gold)">o jogo.</span></h1>
+<p class="muted">Análises e estatísticas em uma experiência premium.</p><span class="tag">AMBIENTE DEMONSTRATIVO · DADOS FICTÍCIOS</span>
+<div class="grid"><section class="card"><span class="muted">PARTIDA DEMONSTRATIVA</span><h2>Atlético Aurora × União Central</h2><div class="score">2 — 1</div><p class="muted">Exemplo fictício · campeonato demonstrativo</p></section>
+<section class="card"><span class="muted">FORMA RECENTE · EXEMPLO</span><h2>Aurora <span style="color:var(--gold)">72%</span></h2><div class="bar"><i style="width:72%"></i></div><p class="muted">Indicador visual ilustrativo, não é probabilidade real.</p></section>
+<section class="card"><span class="muted">PLATAFORMA</span><h2>Estatísticas com contexto</h2><p class="muted">Futuras integrações dependerão de APIs autorizadas. Nenhuma atualização ao vivo está ativa.</p></section></div>
+<section class="card"><h2>Resumo demonstrativo</h2><table><tr><td>Gols</td><td>3 · fictício</td></tr><tr><td>Escanteios</td><td>8 · fictício</td></tr><tr><td>Cartões</td><td>4 · fictício</td></tr></table></section>
+`:`<div class="eyebrow">CÂNDIDO ANALYTICS</div><h1>${page}</h1><section class="card"><h2>${page==="Área VIP"?"Plano VIP — R$ 19,90 / 30 dias":page==="Administrador"?"Painel administrativo":"Área preparada para expansão"}</h2><p class="muted">${page==="Área VIP"?"A assinatura e os pagamentos ainda não estão ativos. Não informe dados de pagamento nesta versão.":page==="Administrador"?"Acesso administrativo, usuários e pagamentos ainda não estão implementados; não há autenticação neste protótipo.":"Esta seção é uma estrutura visual. Dados reais exigem integração com fonte autorizada e backend."}</p><button class="btn" onclick="alert('Recurso demonstrativo: integração ainda não configurada.')">${page.includes("Login")?"Entrar / cadastrar":"Saiba mais"}</button></section>`
+}
+show("Início");
+</script>
+</html>
